@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Flappy Sky - Fun 2D Flying Web Game</title>
+
+  <meta
+    name="description"
+    content="Play Flappy Sky, a fun and challenging 2D flying web game with 12 increasingly difficult levels. Fly through obstacles, beat your high score and become a Flappy Sky legend."
+  />
+
+  <meta
+    name="keywords"
+    content="flappy game, browser game, 2D game, web game, flying game, HTML5 game, free browser game"
+  />
+
+  <meta name="author" content="Your App Development Company" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#6c63ff" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Flappy Sky - Fun 2D Flying Game" />
+
+  <meta
+    property="og:description"
+    content="Fly, dodge obstacles, unlock tougher levels and beat your high score in Flappy Sky."
+  />
+
+  <meta property="og:type" content="website" />
+
+  <!-- Game structured data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Flappy Sky",
+    "description": "A fun 2D browser flying game with progressively harder levels.",
+    "genre": [
+      "Arcade",
+      "Casual"
+    ],
+    "gamePlatform": "Web Browser",
+    "applicationCategory": "Game",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+   <h1 style="color:red;">FLAPPY SKY TEST</h1>
+
+  <!-- =========================================
+       HERO
+  ========================================== -->
+
+  <header class="hero">
+
+    <div class="hero-bubble bubble-one"></div>
+    <div class="hero-bubble bubble-two"></div>
+    <div class="hero-bubble bubble-three"></div>
+
+    <div class="hero-content">
+
+      <span class="mini-label">
+        🐦 Fun 2D Browser Game
+      </span>
+
+      <h1>
+        Flappy
+        <span>Sky</span>
+      </h1>
+
+      <p>
+        Flap your wings, dodge the pipes and survive
+        through 12 increasingly crazy levels.
+      </p>
+
+      <a href="#play" class="hero-button">
+        Play Now 🎮
+      </a>
+
+    </div>
+
+  </header>
+
+
+  <main>
+
+    <!-- =========================================
+         GAME SECTION
+    ========================================== -->
+
+    <section
+      class="game-section"
+      id="play"
+      aria-labelledby="game-title"
+    >
+
+      <div class="section-heading">
+
+        <span class="section-badge">
+          READY?
+        </span>
+
+        <h2 id="game-title">
+          Take to the Sky
+        </h2>
+
+        <p>
+          Click, tap or press the spacebar to flap.
+          How far can you fly?
+        </p>
+
+      </div>
+
+
+      <div class="game-layout">
+
+        <!-- ==============================
+             LEFT STATS
+        =============================== -->
+
+        <aside class="game-info">
+
+          <div class="info-card">
+
+            <span class="info-icon">
+              🏆
+            </span>
+
+            <div>
+              <small>High Score</small>
+
+              <strong id="highScore">
+                0
+              </strong>
+            </div>
+
+          </div>
+
+
+          <div class="info-card">
+
+            <span class="info-icon">
+              ⚡
+            </span>
+
+            <div>
+              <small>Level</small>
+
+              <strong id="levelDisplay">
+                1
+              </strong>
+            </div>
+
+          </div>
+
+
+          <div class="info-card">
+
+            <span class="info-icon">
+              ⭐
+            </span>
+
+            <div>
+              <small>Score</small>
+
+              <strong id="scoreDisplay">
+                0
+              </strong>
+            </div>
+
+          </div>
+
+        </aside>
+
+
+        <!-- ==============================
+             CANVAS GAME
+        =============================== -->
+
+        <div class="game-column">
+
+          <div class="game-container">
+
+            <canvas
+              id="gameCanvas"
+              width="420"
+              height="640"
+              aria-label="Flappy Sky game area"
+            >
+              Your browser does not support HTML5 Canvas.
+            </canvas>
+
+
+            <!-- START SCREEN -->
+
+            <div
+              class="game-overlay"
+              id="startScreen"
+            >
+
+              <div class="overlay-card">
+
+                <div class="big-bird">
+                  🐦
+                </div>
+
+                <h2>
+                  Ready to Fly?
+                </h2>
+
+                <p>
+                  Dodge the pipes and climb through
+                  12 increasingly difficult levels.
+                </p>
+
+                <button
+                  class="game-button"
+                  id="startBtn"
+                  type="button"
+                >
+                  Start Game 🚀
+                </button>
+
+                <small>
+                  SPACE • CLICK • TAP
+                </small>
+
+              </div>
+
+            </div>
+
+
+            <!-- GAME OVER SCREEN -->
+
+            <div
+              class="game-overlay hidden"
+              id="gameOverScreen"
+            >
+
+              <div class="overlay-card">
+
+                <div class="game-over-emoji">
+                  💥
+                </div>
+
+                <h2>
+                  Oops!
+                </h2>
+
+                <p>
+                  You flew
+                  <strong id="finalScore">0</strong>
+                  pipes!
+                </p>
+
+                <p class="new-best hidden" id="newBest">
+                  🏆 NEW HIGH SCORE!
+                </p>
+
+                <button
+                  class="game-button"
+                  id="restartBtn"
+                  type="button"
+                >
+                  Fly Again 🔄
+                </button>
+
+              </div>
+
+            </div>
+
+
+            <!-- LEVEL UP -->
+
+            <div
+              class="level-popup"
+              id="levelPopup"
+            >
+              LEVEL 2
+            </div>
+
+          </div>
+
+
+          <!-- GAME CONTROLS -->
+
+          <div class="bottom-controls">
+
+            <button
+              id="soundBtn"
+              class="small-button"
+              type="button"
+              aria-label="Toggle game sound"
+            >
+              🔊 Sound
+            </button>
+
+            <span>
+              Press <kbd>SPACE</kbd> or tap to flap
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- ==============================
+             LEVEL INFO
+        =============================== -->
+
+        <aside class="level-card">
+
+          <span class="level-label">
+            CURRENT LEVEL
+          </span>
+
+          <span
+            class="level-number"
+            id="bigLevel"
+          >
+            01
+          </span>
+
+          <h3 id="levelName">
+            Warm-Up
+          </h3>
+
+          <p id="levelDescription">
+            Easy skies. Learn how your little bird flies.
+          </p>
+
+          <div class="progress-label">
+
+            <span>
+              Next Level
+            </span>
+
+            <span id="nextLevelScore">
+              5 pts
+            </span>
+
+          </div>
+
+          <div class="progress-bar">
+            <div
+              class="progress-fill"
+              id="levelProgress"
+            ></div>
+          </div>
+
+        </aside>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         FEATURES
+    ========================================== -->
+
+    <section class="features">
+
+      <div class="section-heading">
+
+        <span class="section-badge">
+          GAME FEATURES
+        </span>
+
+        <h2>
+          Simple to Play. Hard to Master.
+        </h2>
+
+      </div>
+
+
+      <div class="feature-grid">
+
+        <article class="feature-card">
+
+          <div class="feature-icon">
+            🎯
+          </div>
+
+          <h3>
+            Easy Controls
+          </h3>
+
+          <p>
+            Use the spacebar, mouse or touchscreen
+            to control your bird.
+          </p>
+
+        </article>
+
+
+        <article class="feature-card">
+
+          <div class="feature-icon">
+            🚀
+          </div>
+
+          <h3>
+            12 Levels
+          </h3>
+
+          <p>
+            Every few points the pipes become faster
+            and harder to avoid.
+          </p>
+
+        </article>
+
+
+        <article class="feature-card">
+
+          <div class="feature-icon">
+            🏆
+          </div>
+
+          <h3>
+            High Scores
+          </h3>
+
+          <p>
+            Your best score is saved automatically
+            in your browser.
+          </p>
+
+        </article>
+
+
+        <article class="feature-card">
+
+          <div class="feature-icon">
+            📱
+          </div>
+
+          <h3>
+            Mobile Friendly
+          </h3>
+
+          <p>
+            Play comfortably using desktop,
+            tablet or mobile devices.
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         ABOUT / SEO TEXT
+    ========================================== -->
+
+    <section class="about-game">
+
+      <div class="about-content">
+
+        <span class="section-badge">
+          ABOUT THE GAME
+        </span>
+
+        <h2>
+          How to Play Flappy Sky
+        </h2>
+
+        <p>
+          Flappy Sky is a fast-paced 2D browser game
+          where you control a tiny flying bird.
+          Your mission is to guide the bird safely
+          through gaps between obstacles without
+          touching them.
+        </p>
+
+        <p>
+          Every five points unlocks a harder level.
+          Pipe speed increases, openings become smaller
+          and your reaction time becomes increasingly
+          important.
+        </p>
+
+        <p>
+          The game works directly inside modern web
+          browsers and supports mouse, keyboard and
+          touchscreen controls.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================================
+       FOOTER
+  ========================================== -->
+
+  <footer>
+
+    <div class="footer-logo">
+      Flappy <span>Sky</span>
+    </div>
+
+    <p>
+      Built with ❤️ using HTML5, CSS & JavaScript.
+    </p>
+
+    <p class="copyright">
+      © 2026 Flappy Sky. All rights reserved.
+    </p>
+
+  </footer>
+
+
+  <script src="game.js"></script>
+
+</body>
+</html>
